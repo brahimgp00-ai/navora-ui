@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script id="fetch-safety-override">
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          var storedFetch = originalFetch;
+
+          function tryDefine(obj, prop) {
+            try {
+              Object.defineProperty(obj, prop, {
+                get: function() {
+                  return storedFetch;
+                },
+                set: function(val) {
+                  storedFetch = val;
+                },
+                configurable: true,
+                enumerable: true
+              });
+              return true;
+            } catch (err) {
+              return false;
+            }
+          }
+
+          var success = tryDefine(window, 'fetch');
+          if (!success) {
+            success = tryDefine(self, 'fetch');
+          }
+          if (!success) {
+            success = tryDefine(globalThis, 'fetch');
+          }
+
+          if (!success) {
+            var proto = window;
+            while (proto) {
+              var desc = Object.getOwnPropertyDescriptor(proto, 'fetch');
+              if (desc && desc.configurable) {
+                try {
+                  Object.defineProperty(proto, 'fetch', {
+                    get: function() {
+                      return storedFetch;
+                    },
+                    set: function(val) {
+                      storedFetch = val;
+                    },
+                    configurable: true,
+                    enumerable: true
+                  });
+                  break;
+                } catch (e) {}
+              }
+              proto = Object.getPrototypeOf(proto);
+            }
+          }
+        } catch (globalEx) {
+          console.warn('Fetch safety override completely failed:', globalEx);
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

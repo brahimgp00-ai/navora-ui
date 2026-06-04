@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-gold-50: #fbf8f0;
+  --color-gold-100: #f4edd4;
+  --color-gold-200: #e7daaa;
+  --color-gold-300: #d5c076;
+  --color-gold-400: #c1a349;
+  --color-gold-500: #ad8a30;
+  --color-gold-600: #937125;
+  --color-gold-700: #74541e;
+  --color-gold-800: #58401a;
+  --color-gold-900: #402f17;
+  --color-gold-950: #23190a;
+  
+  --color-copper-500: #c16e45;
+  
+  --color-luxury-bg: #09090b;
+  --color-luxury-card: #121214;
+}
+
+/* Set localized typeface preferences for RTL layouts */
+[dir="rtl"] {
+  --font-sans: "Cairo", "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Amiri", "Playfair Display", Georgia, serif;
+}
+
+/* Custom premium ambient lighting animations & aesthetics */
+@layer utilities {
+  .text-glow-gold {
+    text-shadow: 0 0 12px rgba(213, 192, 118, 0.4);
+  }
+}
+
+/* Smooth custom scrollbars for elite clients */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272a;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d5c076;
+}
+

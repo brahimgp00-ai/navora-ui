@@ -1,0 +1,6 @@
+{
+  "name": "Navora | Premium Moroccan Digital Flagship",
+  "description": "The luxury digital flagship of Navora.ma, the elite digital agency crafting bespoke high-performance web systems and branding for prestige Moroccan institutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,247 @@
+import { useState } from 'react';
+import { ActiveTab } from './types';
+import { useLanguage } from './context/LanguageContext';
+import Navbar from './components/Navbar';
+import AgencyHero from './components/AgencyHero';
+import AtelierShowcase from './components/AtelierShowcase';
+import Methodology from './components/Methodology';
+import AtlasEstimator from './components/AtlasEstimator';
+import ServicesView from './components/ServicesView';
+import LEntretien from './components/LEntretien';
+import { SERVICES_DATA, PROJECTS_DATA } from './data';
+import { ArrowLeft, ArrowRight, Eye, Terminal, Activity } from 'lucide-react';
+
+export default function App() {
+  const [activeTab, setActiveTab] = useState<ActiveTab>('agency');
+  const [estimateNotes, setEstimateNotes] = useState('');
+  const { language, t, isRtl } = useLanguage();
+
+  const handleExportEstimate = (text: string) => {
+    setActiveTab('contact');
+    setEstimateNotes(text);
+  };
+
+  const currentYear = new Date().getFullYear();
+
+  const teaserServices = [
+    {
+      id: 'bespoke-web',
+      category: t('srv.bespoke.category'),
+      title: t('srv.bespoke.title'),
+      description: t('srv.bespoke.desc')
+    },
+    {
+      id: 'haute-identity',
+      category: t('srv.identity.category'),
+      title: t('srv.identity.title'),
+      description: t('srv.identity.desc')
+    },
+    {
+      id: 'elite-commerce',
+      category: t('srv.commerce.category'),
+      title: t('srv.commerce.title'),
+      description: t('srv.commerce.desc')
+    },
+    {
+      id: 'secure-systems',
+      category: t('srv.secure.category'),
+      title: t('srv.secure.title'),
+      description: t('srv.secure.desc')
+    }
+  ];
+
+  return (
+    <div id="navora-applet-root" className="min-h-screen bg-[#09090b] text-zinc-100 flex flex-col justify-between selection:bg-gold-500/30 selection:text-gold-100 relative antialiased overflow-x-hidden">
+      
+      {/* Absolute top border lighting accent */}
+      <div id="top-premium-laser-accent" className="fixed top-0 left-0 w-full h-[1.5px] bg-gradient-to-r from-gold-500 via-[#9C5B3C] to-gold-400 z-50 shadow-[0_1px_10px_#d5c076]"></div>
+      
+      {/* Background Micro Noise filter */}
+      <div className="absolute inset-0 bg-noise pointer-events-none z-40 select-none opacity-[0.035]"></div>
+ 
+      {/* Sticky Modular Header */}
+      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+
+      {/* Main viewport transition panel */}
+      <main id="main-content-window" className="flex-grow">
+        {activeTab === 'agency' && (
+          <div id="agency-page-layout" className="animate-in fade-in duration-700">
+            <AgencyHero setActiveTab={setActiveTab} />
+            <Methodology />
+            
+            {/* Inline Mini-Services Section */}
+            <section id="mini-services-teaser" className="py-20 bg-zinc-950/40 border-t border-zinc-900/60 relative">
+              <div className="max-w-7xl mx-auto px-6" dir={isRtl ? 'rtl' : 'ltr'}>
+                <div className="flex flex-col md:flex-row items-baseline justify-between mb-12 gap-6 text-start">
+                  <div>
+                    <span className="font-mono text-[9px] text-[#9C5B3C] tracking-[0.3em] uppercase block mb-2">{t('mini.badge')}</span>
+                    <h3 className="font-serif text-2xl sm:text-3xl italic text-zinc-200">{t('mini.title')}</h3>
+                  </div>
+                  
+                  <button
+                    id="teaser-services-btn"
+                    onClick={() => { setActiveTab('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="inline-flex items-center gap-1 text-xs font-sans font-bold tracking-wider text-gold-300 hover:text-gold-200 uppercase transition-all cursor-pointer"
+                  >
+                    {t('mini.cta')}
+                    <ArrowRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-start">
+                  {teaserServices.map((service) => (
+                    <div
+                      key={service.id}
+                      id={`teaser-srv-${service.id}`}
+                      onClick={() => { setActiveTab('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      className="p-6 bg-[#121214]/60 border border-zinc-900 rounded hover:border-gold-300/20 cursor-pointer h-full flex flex-col justify-between group transition-all"
+                    >
+                      <div className="space-y-4">
+                        <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest block">{service.category}</span>
+                        <h4 className="font-serif text-md italic text-zinc-200 group-hover:text-gold-300 transition-all font-semibold">{service.title}</h4>
+                        <p className="text-[11px] font-sans text-zinc-400 leading-relaxed line-clamp-3">{service.description}</p>
+                      </div>
+                      <span className="text-[9px] font-mono text-gold-400 mt-6 tracking-widest block uppercase">{t('mini.explore')}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Confident business callout banner */}
+            <section id="trust-banner" className="py-24 bg-gradient-to-g from-[#121214] to-[#0A0A0C] border-t border-b border-zinc-900/60 text-center relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-gold-400/5 blur-3xl rounded-full"></div>
+              <div className="max-w-3xl mx-auto px-6 space-y-8" dir={isRtl ? 'rtl' : 'ltr'}>
+                <span className="font-mono text-[10px] text-zinc-500 tracking-[0.3em] uppercase block">{t('trust.badge')}</span>
+                <h3 className="font-serif text-3xl sm:text-4xl italic text-zinc-100 max-w-2xl mx-auto leading-snug">
+                  {t('trust.headline')}
+                </h3>
+                <p className="font-sans text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
+                  {t('trust.desc')}
+                </p>
+
+                <div className="flex flex-wrap justify-center gap-6 pt-4">
+                  <button
+                    id="trust-estimator-btn"
+                    onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="px-6 py-3.5 bg-gold-400/10 border border-gold-300/30 hover:border-gold-300/60 text-gold-300 hover:text-gold-100 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
+                  >
+                    {t('trust.btn_estimator')}
+                  </button>
+                  <button
+                    id="trust-contact-btn"
+                    onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="px-6 py-3.5 bg-[#9C5B3C]/15 border border-[#9C5B3C]/40 hover:border-[#9C5B3C]/80 text-[#DEC083] font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
+                  >
+                    {t('trust.btn_contact')}
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
+        {activeTab === 'services' && (
+          <div className="animate-in fade-in duration-500">
+            <ServicesView setActiveTab={setActiveTab} />
+          </div>
+        )}
+
+        {activeTab === 'atelier' && (
+          <div className="animate-in fade-in duration-500 border-b border-zinc-900/60">
+            <AtelierShowcase />
+          </div>
+        )}
+
+        {activeTab === 'estimator' && (
+          <div className="animate-in fade-in duration-500">
+            <AtlasEstimator onExportToContact={handleExportEstimate} setActiveTab={setActiveTab} />
+          </div>
+        )}
+
+        {activeTab === 'contact' && (
+          <div className="animate-in fade-in duration-500">
+            <LEntretien initialSpecText={estimateNotes} />
+          </div>
+        )}
+      </main>
+
+      {/* Consolidated Flagship Footer */}
+      <footer id="main-flagship-footer" className="bg-[#0A0A0C] border-t border-zinc-900 pt-20 pb-12">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-zinc-900 text-start" dir={isRtl ? 'rtl' : 'ltr'}>
+            
+            {/* Column 1: Brand & localization */}
+            <div className="md:col-span-4 space-y-6">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center justify-center w-10 h-10 rounded bg-gradient-to-tr from-gold-900 via-zinc-950 to-amber-950 border border-gold-300/30 shadow-md">
+                  <span className="font-serif font-bold text-lg text-gold-300 tracking-widest text-glow-gold">N</span>
+                </div>
+                <div>
+                  <h4 className="font-sans font-extrabold text-sm tracking-[0.2em] text-zinc-100">NAVORA</h4>
+                  <p className="text-[9px] font-mono tracking-wider text-zinc-500">
+                    {language === 'ar' ? 'تـأسـس بالـدار الـبـيـضـاء · الـممـلـكـة الـمغـربـيـة' : 'EST. CASABLANCA · MOROCCO'}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs text-zinc-400 font-sans leading-relaxed max-w-sm">
+                {t('foot.brand_desc')}
+              </p>
+
+              <div className="flex items-center gap-2 text-[9px] font-mono text-zinc-500">
+                <Activity className="w-3 h-3 text-[green] flex-shrink-0" />
+                <span>{t('foot.status')}</span>
+              </div>
+            </div>
+
+            {/* Column 2: Quick navigation links */}
+            <div className="md:col-span-2 space-y-4">
+              <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('foot.nav_title')}</h5>
+              <div className="flex flex-col gap-2.5 text-xs font-sans text-zinc-300 items-start">
+                <button id="foot-nav-agency" onClick={() => { setActiveTab('agency'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.nav.agency')}</button>
+                <button id="foot-nav-services" onClick={() => { setActiveTab('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.nav.services')}</button>
+                <button id="foot-nav-atelier" onClick={() => { setActiveTab('atelier'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.nav.atelier')}</button>
+              </div>
+            </div>
+
+            {/* Column 3: Configurator links */}
+            <div className="md:col-span-3 space-y-4">
+              <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('foot.opt_title')}</h5>
+              <div className="flex flex-col gap-2.5 text-xs font-sans text-zinc-300 items-start">
+                <button id="foot-nav-estimator" onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.opt_estimator')}</button>
+                <button id="foot-nav-contact" onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#9C5B3C] text-start transition-all cursor-pointer">{t('foot.opt_contact')}</button>
+                <span className="text-[10px] text-zinc-500 font-mono">{t('foot.concept')}</span>
+              </div>
+            </div>
+
+            {/* Column 4: Location coordinates */}
+            <div className="md:col-span-3 space-y-4 text-xs font-sans text-zinc-400">
+              <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('foot.address_title')}</h5>
+              <p className="leading-relaxed whitespace-pre-line">
+                {t('foot.address')}
+              </p>
+              <div className="pt-2 border-t border-zinc-900 text-[10px] font-mono text-zinc-500 whitespace-pre-line">
+                {t('foot.phone')}
+              </div>
+            </div>
+
+          </div>
+
+          {/* Sub footer copyrights */}
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 text-[11px] font-mono text-zinc-500" dir={isRtl ? 'rtl' : 'ltr'}>
+            <div className="text-center md:text-start">
+              © {currentYear} NAVORA.MA.{t('foot.copyright')}
+            </div>
+            <div className="flex flex-wrap gap-4 md:gap-6 justify-center">
+              <span className="text-zinc-650">SECURE SSL VALIDATED NETWORK</span>
+              <span className="text-gold-400/80">{t('foot.secure_tag')}</span>
+            </div>
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+  );
+}
