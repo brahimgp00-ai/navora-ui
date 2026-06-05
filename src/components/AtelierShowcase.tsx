@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { ActiveTab, Project } from '../types';
 import { Eye, ExternalLink, ArrowUpRight, Award, Calendar, Layers, Activity } from 'lucide-react';
+import { ASSETS } from '../assets';
 
 interface AtelierShowcaseProps {
   setActiveTab: (tab: ActiveTab) => void;
@@ -73,6 +74,14 @@ export default function AtelierShowcase({ setActiveTab }: AtelierShowcaseProps) 
   const [activeProjectId, setActiveProjectId] = useState<string>(activeProjects[0].id);
 
   const currentProject = activeProjects.find(p => p.id === activeProjectId) || activeProjects[0];
+
+  // Real interface previews keyed by project; procedural SVG is kept as a graceful fallback.
+  const [failedShots, setFailedShots] = useState<Record<string, boolean>>({});
+  const workShots: Record<string, string> = {
+    'royal-riad': ASSETS.workRiad,
+    'alami-couture': ASSETS.workCouture,
+    'atlas-metals': ASSETS.workPortal
+  };
 
   // Procedural custom luxury SVG placeholders to avoid broken external dependencies and look super premium
   const renderBespokeSVG = (id: string) => {
@@ -196,6 +205,14 @@ export default function AtelierShowcase({ setActiveTab }: AtelierShowcaseProps) 
           <p className="mt-4 text-sm font-sans text-zinc-400 max-w-xl leading-relaxed">
             {t('work.subtitle')}
           </p>
+          <button
+            id="atelier-results-link"
+            onClick={() => { setActiveTab('results'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+            className="mt-5 inline-flex items-center gap-1.5 text-xs font-sans font-bold tracking-wider text-gold-300 hover:text-gold-100 uppercase transition-all cursor-pointer"
+          >
+            {language === 'ar' ? 'النتائج التي نصمّم من أجلها' : language === 'en' ? 'The outcomes we design for' : 'Les résultats que nous visons'}
+            <ArrowUpRight className="w-3.5 h-3.5 text-gold-400" />
+          </button>
         </div>
 
         {/* Tab Selection Row */}
@@ -240,8 +257,19 @@ export default function AtelierShowcase({ setActiveTab }: AtelierShowcaseProps) 
 
               {/* Central Dynamic Asset Canvas Screen */}
               <div id="dynamic-mockup-screen" className="relative rounded-lg overflow-hidden border border-zinc-900 bg-zinc-950 flex-grow hover:border-gold-300/20 transition-all duration-500 group shadow-2xl">
-                {renderBespokeSVG(currentProject.imageUrl)}
-                
+                {failedShots[currentProject.id] ? (
+                  renderBespokeSVG(currentProject.imageUrl)
+                ) : (
+                  <img
+                    src={workShots[currentProject.id]}
+                    alt={`${currentProject.title} — interface preview`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover object-top"
+                    onError={() => setFailedShots((f) => ({ ...f, [currentProject.id]: true }))}
+                  />
+                )}
+
                 {/* Accent Tag */}
                 <span className={`absolute top-4 ${isRtl ? 'right-4' : 'left-4'} bg-zinc-950/90 border border-zinc-900 text-[9px] font-mono font-medium text-gold-300 py-1 px-2 rounded`}>
                   {currentProject.sector}
