@@ -185,11 +185,11 @@ export default function ServicesView({ setActiveTab }: ServicesViewProps) {
                 : 'La plupart des projets en combinent plusieurs — un nouveau site avec une identité, ou une boutique reliée à un système interne. Dites-nous ce qu\'il vous faut : nous définissons un périmètre clair, à un prix transparent.'}
             </p>
           </div>
-          <div className="flex gap-4 w-full lg:w-auto">
+          <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
             <button
               id="reassurance-calc-btn"
               onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              className="px-6 py-3 bg-zinc-900 text-gold-300 border border-zinc-800 text-xs font-sans font-bold uppercase tracking-wider rounded text-center cursor-pointer hover:bg-zinc-850 w-full lg:w-auto"
+              className="px-6 py-3 bg-zinc-900 text-gold-300 border border-zinc-800 text-xs font-sans font-bold uppercase tracking-wider rounded text-center cursor-pointer hover:bg-zinc-800 w-full lg:w-auto"
             >
               {language === 'ar' ? 'شاهد الأسعار' : language === 'en' ? 'See pricing' : 'Voir les tarifs'}
             </button>

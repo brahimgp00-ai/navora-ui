@@ -96,7 +96,7 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
           <button
             id="mobile-menu-toggle"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 border border-zinc-800 rounded bg-zinc-950/60 text-zinc-300 hover:text-gold-300 hover:border-gold-400/30 transition-all cursor-pointer animate-in fade-in"
+            className="p-2.5 border border-zinc-800 rounded bg-zinc-950/60 text-zinc-300 hover:text-gold-300 hover:border-gold-400/30 transition-all cursor-pointer animate-in fade-in"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

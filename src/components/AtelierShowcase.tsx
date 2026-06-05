@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Project } from '../types';
+import { ActiveTab, Project } from '../types';
 import { Eye, ExternalLink, ArrowUpRight, Award, Calendar, Layers, Activity } from 'lucide-react';
 
-export default function AtelierShowcase() {
+interface AtelierShowcaseProps {
+  setActiveTab: (tab: ActiveTab) => void;
+}
+
+export default function AtelierShowcase({ setActiveTab }: AtelierShowcaseProps) {
   const { language, t, isRtl } = useLanguage();
 
   const activeProjects = [
@@ -177,11 +181,15 @@ export default function AtelierShowcase() {
           <h2 className="font-serif text-3xl sm:text-5xl text-zinc-100 italic font-medium leading-tight tracking-tight">
             {language === 'ar' ? (
               <>
-                مـــعــرض الأعــمــال <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">وحــالات الـتـنـفـيــذ</span>
+                أعمالنا و<span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">حالات مختارة</span>
+              </>
+            ) : language === 'en' ? (
+              <>
+                Our work and <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">selected cases</span>
               </>
             ) : (
               <>
-                Cas d’Étude et <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">Réalisations de Prestige</span>
+                Nos réalisations et <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">études de cas</span>
               </>
             )}
           </h2>
@@ -241,9 +249,9 @@ export default function AtelierShowcase() {
                 
                 {/* Tech specifications watermark details */}
                 <div className="absolute right-4 bottom-4 flex flex-col items-end opacity-0 group-hover:opacity-100 transition-all duration-300 text-[8px] font-mono text-zinc-500">
-                  <span>SSL SECURED SYSTEM</span>
-                  <span>RESPONSIVE ENGINE V4.1</span>
-                  <span>LATENCY: 4.2ms SOVEREIGN SHIELD</span>
+                  <span>SSL SECURED</span>
+                  <span>RESPONSIVE</span>
+                  <span>FAST LOAD TIMES</span>
                 </div>
               </div>
 
@@ -252,7 +260,7 @@ export default function AtelierShowcase() {
                 <span>© {currentProject.year} {currentProject.client}</span>
                 <span className="flex items-center gap-1.5">
                   <Activity className="w-3.5 h-3.5 text-gold-300 animate-pulse" />
-                  {language === 'ar' ? 'نقل الامتلاك السيادي بنجاح' : 'SOUVERAINETÉ CLIENT DÉPLOYÉE'}
+                  {language === 'ar' ? 'ملكية كاملة للعميل' : language === 'en' ? 'FULL CLIENT OWNERSHIP' : 'PROPRIÉTÉ CLIENT COMPLÈTE'}
                 </span>
               </div>
             </div>
@@ -281,9 +289,9 @@ export default function AtelierShowcase() {
               {/* Engineering Scope Blocks */}
               <div className="space-y-3">
                 <h4 className="text-[10px] font-mono uppercase tracking-widest text-zinc-500 border-b border-zinc-900 pb-2">
-                  {language === 'ar' ? 'جوانب التنفيذ والضخ التقني' : 'CHAMP D\'INTERVENTION NAVORA'}
+                  {language === 'ar' ? 'ما أنجزناه' : language === 'en' ? 'WHAT WE DID' : 'CE QUE NOUS AVONS FAIT'}
                 </h4>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-sans text-zinc-300">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13px] font-sans text-zinc-300">
                   {currentProject.scope.map((s, idx) => (
                     <li key={idx} className="flex gap-2 items-start">
                       <span className="text-glow-gold text-gold-400 font-mono mt-0.5">·</span>
@@ -297,13 +305,13 @@ export default function AtelierShowcase() {
               <div className="space-y-3 pt-4">
                 <h4 className="text-[10px] font-mono uppercase tracking-widest text-[#9C5B3C] border-b border-zinc-900 pb-2 flex items-center gap-1.5">
                   <Award className="w-3.5 h-3.5" />
-                  {language === 'ar' ? 'مؤشرات الأداء العاري والنتائج :' : 'RÉSULTATS DE PRESTIGE & IMPACT :'}
+                  {language === 'ar' ? 'الأهداف والنتائج :' : language === 'en' ? 'GOALS & OUTCOMES:' : 'OBJECTIFS & RÉSULTATS :'}
                 </h4>
                 <div className="space-y-2.5">
                   {currentProject.results.map((r, idx) => (
                     <div key={idx} className="p-3 bg-zinc-950/60 border border-zinc-900 rounded flex gap-3 items-start">
                       <div className="w-1.5 h-1.5 rounded-full bg-gold-300 mt-1.5 shadow-[0_0_10px_#d5c076]"></div>
-                      <span className="font-sans text-xs text-zinc-300 leading-relaxed">{r}</span>
+                      <span className="font-sans text-[13px] text-zinc-300 leading-relaxed">{r}</span>
                     </div>
                   ))}
                 </div>
@@ -311,13 +319,13 @@ export default function AtelierShowcase() {
             </div>
 
             <div className="pt-4 border-t border-zinc-900">
-              <a 
-                href="#contact"
-                className="inline-flex items-center gap-2 text-xs font-sans font-bold tracking-wider text-gold-300 hover:text-gold-200 transition-all uppercase group"
+              <button
+                onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                className="inline-flex items-center gap-2 text-xs font-sans font-bold tracking-wider text-gold-300 hover:text-gold-200 transition-all uppercase group cursor-pointer"
               >
-                {language === 'ar' ? 'اطلب تصميم نموذج سيادي فاخر' : 'Demander Une Architecture Semblable'}
+                {language === 'ar' ? 'ناقش مشروعاً مماثلاً' : language === 'en' ? 'Discuss a similar project' : 'Discuter d\'un projet similaire'}
                 <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
+              </button>
             </div>
 
           </div>

@@ -121,14 +121,14 @@ export default function AgencyHero({ setActiveTab }: AgencyHeroProps) {
                 <div className="w-3 h-3 rounded-full bg-gold-400/20 border border-gold-300 flex items-center justify-center">
                   <span className="w-1 h-1 rounded-full bg-gold-400"></span>
                 </div>
-                <span className="font-mono text-[9px] tracking-wider text-zinc-400 uppercase">SYS_ENGINE_ONLINE</span>
+                <span className="font-mono text-[9px] tracking-wider text-zinc-400 uppercase">PROJECT PREVIEW</span>
               </div>
-              <span className="text-[9px] font-mono text-gold-400/80">Uptime: 99.99%</span>
+              <span className="text-[9px] font-mono text-gold-400/80">Sample UI</span>
             </div>
 
             {/* Simulated UI layout block */}
             <div className="space-y-4 text-start">
-              <div className="h-24 bg-zinc-950/80 border border-zinc-905/60 rounded p-4 flex flex-col justify-between relative overflow-hidden">
+              <div className="h-24 bg-zinc-950/80 border border-zinc-900/60 rounded p-4 flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute -right-6 -bottom-6 w-16 h-16 rotate-45 border border-gold-400/10" />
                 <span className="text-[8px] font-mono text-zinc-600 block uppercase">{t('hero.telemetry_note')}</span>
                 <span className="text-glow-gold text-sm font-serif italic text-gold-300 font-medium">
@@ -155,7 +155,7 @@ export default function AgencyHero({ setActiveTab }: AgencyHeroProps) {
               {/* Action mockup buttons */}
               <div className="flex gap-2">
                 <div className="flex-grow py-2.5 bg-zinc-900/60 border border-zinc-800 text-[8px] font-mono text-zinc-400 text-center rounded">
-                  {language === 'ar' ? 'جاهز للإطلاق' : 'READY TO SHIP'}
+                  {language === 'ar' ? 'جاهز للإطلاق' : language === 'en' ? 'READY TO SHIP' : 'PRÊT À LIVRER'}
                 </div>
                 <div className="w-10 bg-gold-500/10 border border-gold-400/20 rounded flex items-center justify-center text-gold-400">
                   <Sparkles className="w-3.5 h-3.5" />
@@ -167,10 +167,10 @@ export default function AgencyHero({ setActiveTab }: AgencyHeroProps) {
 
           {/* Sub secondary overlapping visual plate */}
           <div id="hero-floating-card-sub" className="p-4 bg-zinc-950/90 border border-zinc-900 text-zinc-400 rounded-md absolute -bottom-8 -left-6 hidden xl:block max-w-[200px] font-mono text-[9px] space-y-2 select-none shadow-xl border-l-2 border-l-[#9C5B3C] text-start">
-            <p className="text-zinc-300 font-semibold uppercase font-sans tracking-wide">{language === 'ar' ? 'بوابة العميل' : 'CLIENT PORTAL'}</p>
+            <p className="text-zinc-300 font-semibold uppercase font-sans tracking-wide">{language === 'ar' ? 'بوابة العميل' : language === 'en' ? 'CLIENT PORTAL' : 'PORTAIL CLIENT'}</p>
             <p className="text-zinc-500">{language === 'ar' ? 'بوابات وأنظمة آمنة مبنية حول طريقة عمل فريقك.' : language === 'en' ? 'Secure portals and systems built around how your team works.' : 'Portails et systèmes sécurisés, pensés pour votre équipe.'}</p>
             <div className="text-[#9C5B3C] font-semibold flex items-center gap-1">
-              <span>● {language === 'ar' ? 'نشط' : 'LIVE'}</span>
+              <span>● {language === 'ar' ? 'نشط' : language === 'en' ? 'LIVE' : 'EN LIGNE'}</span>
             </div>
           </div>
 

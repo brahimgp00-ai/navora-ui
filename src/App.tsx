@@ -8,7 +8,6 @@ import Methodology from './components/Methodology';
 import AtlasEstimator from './components/AtlasEstimator';
 import ServicesView from './components/ServicesView';
 import LEntretien from './components/LEntretien';
-import { SERVICES_DATA, PROJECTS_DATA } from './data';
 import { ArrowLeft, ArrowRight, Eye, Terminal, Activity } from 'lucide-react';
 
 export default function App() {
@@ -99,7 +98,7 @@ export default function App() {
                       <div className="space-y-4">
                         <span className="text-[9px] font-mono text-zinc-500 uppercase tracking-widest block">{service.category}</span>
                         <h4 className="font-serif text-md italic text-zinc-200 group-hover:text-gold-300 transition-all font-semibold">{service.title}</h4>
-                        <p className="text-[11px] font-sans text-zinc-400 leading-relaxed line-clamp-3">{service.description}</p>
+                        <p className="text-[13px] font-sans text-zinc-400 leading-relaxed line-clamp-3">{service.description}</p>
                       </div>
                       <span className="text-[9px] font-mono text-gold-400 mt-6 tracking-widest block uppercase">{t('mini.explore')}</span>
                     </div>
@@ -109,31 +108,31 @@ export default function App() {
             </section>
 
             {/* Confident business callout banner */}
-            <section id="trust-banner" className="py-24 bg-gradient-to-g from-[#121214] to-[#0A0A0C] border-t border-b border-zinc-900/60 text-center relative overflow-hidden">
+            <section id="trust-banner" className="py-24 bg-gradient-to-b from-[#121214] to-[#0A0A0C] border-t border-b border-zinc-900/60 text-center relative overflow-hidden">
               <div className="absolute top-0 right-0 w-32 h-32 bg-gold-400/5 blur-3xl rounded-full"></div>
               <div className="max-w-3xl mx-auto px-6 space-y-8" dir={isRtl ? 'rtl' : 'ltr'}>
                 <span className="font-mono text-[10px] text-zinc-500 tracking-[0.3em] uppercase block">{t('trust.badge')}</span>
                 <h3 className="font-serif text-3xl sm:text-4xl italic text-zinc-100 max-w-2xl mx-auto leading-snug">
                   {t('trust.headline')}
                 </h3>
-                <p className="font-sans text-xs sm:text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
+                <p className="font-sans text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
                   {t('trust.desc')}
                 </p>
 
                 <div className="flex flex-wrap justify-center gap-6 pt-4">
                   <button
-                    id="trust-estimator-btn"
-                    onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="px-6 py-3.5 bg-gold-400/10 border border-gold-300/30 hover:border-gold-300/60 text-gold-300 hover:text-gold-100 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
-                  >
-                    {t('trust.btn_estimator')}
-                  </button>
-                  <button
                     id="trust-contact-btn"
                     onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="px-6 py-3.5 bg-[#9C5B3C]/15 border border-[#9C5B3C]/40 hover:border-[#9C5B3C]/80 text-[#DEC083] font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
+                    className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-zinc-950 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
                   >
                     {t('trust.btn_contact')}
+                  </button>
+                  <button
+                    id="trust-estimator-btn"
+                    onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                    className="w-full sm:w-auto px-6 py-3.5 bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-gold-300 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
+                  >
+                    {t('trust.btn_estimator')}
                   </button>
                 </div>
               </div>
@@ -149,7 +148,7 @@ export default function App() {
 
         {activeTab === 'atelier' && (
           <div className="animate-in fade-in duration-500 border-b border-zinc-900/60">
-            <AtelierShowcase />
+            <AtelierShowcase setActiveTab={setActiveTab} />
           </div>
         )}
 
@@ -180,7 +179,7 @@ export default function App() {
                 <div>
                   <h4 className="font-sans font-extrabold text-sm tracking-[0.2em] text-zinc-100">NAVORA</h4>
                   <p className="text-[9px] font-mono tracking-wider text-zinc-500">
-                    {language === 'ar' ? 'تـأسـس بالـدار الـبـيـضـاء · الـممـلـكـة الـمغـربـيـة' : 'EST. CASABLANCA · MOROCCO'}
+                    {language === 'ar' ? 'تـأسـس بالـدار الـبـيـضـاء · الـممـلـكـة الـمغـربـيـة' : language === 'en' ? 'EST. CASABLANCA · MOROCCO' : 'ÉTABLIE À CASABLANCA · MAROC'}
                   </p>
                 </div>
               </div>
@@ -190,7 +189,7 @@ export default function App() {
               </p>
 
               <div className="flex items-center gap-2 text-[9px] font-mono text-zinc-500">
-                <Activity className="w-3 h-3 text-[green] flex-shrink-0" />
+                <Activity className="w-3 h-3 text-green-500 flex-shrink-0" />
                 <span>{t('foot.status')}</span>
               </div>
             </div>
@@ -199,9 +198,9 @@ export default function App() {
             <div className="md:col-span-2 space-y-4">
               <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('foot.nav_title')}</h5>
               <div className="flex flex-col gap-2.5 text-xs font-sans text-zinc-300 items-start">
-                <button id="foot-nav-agency" onClick={() => { setActiveTab('agency'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.nav.agency')}</button>
-                <button id="foot-nav-services" onClick={() => { setActiveTab('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.nav.services')}</button>
-                <button id="foot-nav-atelier" onClick={() => { setActiveTab('atelier'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.nav.atelier')}</button>
+                <button id="foot-nav-agency" onClick={() => { setActiveTab('agency'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.nav.agency')}</button>
+                <button id="foot-nav-services" onClick={() => { setActiveTab('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.nav.services')}</button>
+                <button id="foot-nav-atelier" onClick={() => { setActiveTab('atelier'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.nav.atelier')}</button>
               </div>
             </div>
 
@@ -209,8 +208,8 @@ export default function App() {
             <div className="md:col-span-3 space-y-4">
               <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('foot.opt_title')}</h5>
               <div className="flex flex-col gap-2.5 text-xs font-sans text-zinc-300 items-start">
-                <button id="foot-nav-estimator" onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer">{t('foot.opt_estimator')}</button>
-                <button id="foot-nav-contact" onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#9C5B3C] text-start transition-all cursor-pointer">{t('foot.opt_contact')}</button>
+                <button id="foot-nav-estimator" onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.opt_estimator')}</button>
+                <button id="foot-nav-contact" onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#9C5B3C] text-start transition-all cursor-pointer py-1">{t('foot.opt_contact')}</button>
                 <span className="text-[10px] text-zinc-500 font-mono">{t('foot.concept')}</span>
               </div>
             </div>
@@ -234,7 +233,7 @@ export default function App() {
               © {currentYear} NAVORA.MA.{t('foot.copyright')}
             </div>
             <div className="flex flex-wrap gap-4 md:gap-6 justify-center">
-              <span className="text-zinc-650">SECURE SSL VALIDATED NETWORK</span>
+              <span className="text-zinc-600">SECURE SSL VALIDATED NETWORK</span>
               <span className="text-gold-400/80">{t('foot.secure_tag')}</span>
             </div>
           </div>

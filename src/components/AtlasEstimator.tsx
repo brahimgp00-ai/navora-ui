@@ -33,8 +33,8 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
         : 'Conçu pour les futurs leaders de l\'économie marocaine nécessitant un branding solide et des outils clients avancés.'
     },
     { 
-      id: 'multinational', 
-      label: language === 'ar' ? 'حسابات كبرى وسيادية' : language === 'en' ? 'Grand Compte Élite' : 'Grand Compte Élite', 
+      id: 'multinational',
+      label: language === 'ar' ? 'مؤسسة كبرى' : language === 'en' ? 'Large Enterprise' : 'Grande Entreprise',
       multiplier: 2.2, 
       desc: language === 'ar'
         ? 'مصمم للمؤسسات الوطنية الكبرى، المجموعات الصناعية والمناجم مع متطلبات أمان متقدمة ورقابة على مدار الساعة.'
@@ -72,7 +72,7 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
         ? 'لوحة تحكم وتعديل مرنة للمطور والعميل لامتلاك البيانات بالكامل والتحكم بمظهر ومنافذ الصفحة تماماً.'
         : language === 'en'
         ? 'Tailored client-facing admin portal with specialized content fields, direct database storage, and absolute control.'
-        : 'Portail d\'administration autonome sur mesure pour la gestion fluide et souveraine de vos contenus.', 
+        : 'Portail d\'administration autonome sur mesure pour la gestion fluide de vos contenus.',
       basePrice: 35000 
     },
     { 
@@ -100,21 +100,21 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
   const SUPPORT_SLAS = [
     { 
       id: 'basic', 
-      name: language === 'ar' ? 'مساندة أعمال قياسية (Business SLA)' : language === 'en' ? 'Weekly Support (Business SLA)' : 'Soutien Hebdomadaire (Business SLA)', 
+      name: language === 'ar' ? 'دعم قياسي' : language === 'en' ? 'Standard support' : 'Support standard',
       price: 0, 
       responseTime: language === 'ar' ? '٢٤ ساعة' : language === 'en' ? '24 hours' : '24 heures', 
       desc: language === 'ar' ? 'صيانة قياسية وتعديلات بسيطة في أوقات العمل الرسمية.' : language === 'en' ? 'Standard business hours maintenance and minor revisions.' : 'Maintenance standard durant les heures normales de bureau.' 
     },
     { 
       id: 'silver', 
-      name: language === 'ar' ? 'دعم إمبراطوري ذهبي (Priority SLA)' : language === 'en' ? 'Sovereign Priority Gold SLA' : 'Soutien Impérial Or (Priority SLA)', 
+      name: language === 'ar' ? 'دعم بأولوية' : language === 'en' ? 'Priority support' : 'Support prioritaire',
       price: 12000, 
       responseTime: language === 'ar' ? '٤ ساعات' : language === 'en' ? '4 hours' : '4 heures', 
       desc: language === 'ar' ? 'ساعات عمل ممتدة، أولوية توافر المطورين، وفحوصات دورية للأداء والسرعة.' : language === 'en' ? 'Extended support hours, priority developer availability, monthly performance checks.' : 'Prises en charge prolongées, développeurs dédiés désignés.' 
     },
     { 
       id: 'platinum', 
-      name: language === 'ar' ? 'المساندة السيادية المطلقة (Platinum SLA)' : language === 'en' ? 'Imperial Platinum SLA' : 'Partenaire Suprême (Imperial Underwriters SLA)', 
+      name: language === 'ar' ? 'دعم متقدم' : language === 'en' ? 'Premium support' : 'Support premium',
       price: 35000, 
       responseTime: language === 'ar' ? 'أقل من ٣٠ دقيقة' : language === 'en' ? 'Under 30 mins' : 'Moins de 30 mins', 
       desc: language === 'ar' ? 'مراقبة مستمرة لأوقات التشغيل والجهوزية، خط ساخن مباشر وحلول فورية للأعطال.' : language === 'en' ? '24/7 active uptime monitoring, dedicated standby engineer hotline, zero-delay hotfixes.' : 'Monitoring proactif permanent de la bande passante, accès direct dédié 24/7.' 
@@ -192,11 +192,15 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
           <h2 className="font-serif text-3xl sm:text-5xl text-zinc-100 italic font-medium leading-tight tracking-tight">
             {language === 'ar' ? (
               <>
-                احسب مـعـايـيــر وعـيـار <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">الأبـهـة الـرقـمــيـة</span>
+                احسب تكلفة <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">مشروعك الرقمي</span>
+              </>
+            ) : language === 'en' ? (
+              <>
+                Estimate the cost of your <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">digital project</span>
               </>
             ) : (
               <>
-                Calculez la Mesure de Vos <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">Ambitions Numériques</span>
+                Estimez le coût de votre <span className="font-sans text-glow-gold not-italic text-gold-300 font-bold">projet digital</span>
               </>
             )}
           </h2>
@@ -214,11 +218,11 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
             {/* STEP 1: Scale selection */}
             <div id="step-scale-selection" className="p-6 bg-[#121214] border border-zinc-900 rounded-lg relative">
               <span className={`absolute -top-3.5 ${isRtl ? 'right-6' : 'left-6'} px-3 py-1 bg-[#121214] border border-zinc-900 text-[10px] font-mono font-medium text-gold-300 tracking-wider`}>
-                {language === 'ar' ? 'الخطوة الأولى · تصنيف وهوية المشروع' : 'ÉTAPE 01 · ÉCHELLE DU PROJET'}
+                {language === 'ar' ? 'الخطوة الأولى · حجم المشروع' : language === 'en' ? 'STEP 01 · PROJECT SIZE' : 'ÉTAPE 01 · TAILLE DU PROJET'}
               </span>
               <div className="space-y-4 pt-3">
                 <span className="block text-xs font-sans font-medium text-zinc-400">
-                  {language === 'ar' ? 'ما هو الإطار المؤسسي الحالي لمنظمتكم؟' : 'Quel est le profil de votre institution ?'}
+                  {language === 'ar' ? 'ما حجم مؤسستك؟' : language === 'en' ? 'What size is your organization?' : 'Quelle est la taille de votre organisation ?'}
                 </span>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   {SCALE_PRESETS.map((p) => (
@@ -233,7 +237,7 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                       }`}
                     >
                       <span className="block text-xs font-bold uppercase tracking-wider">{p.label}</span>
-                      <span className="block text-[10px] mt-2 font-sans font-normal opacity-75 leading-relaxed">{p.desc}</span>
+                      <span className="block text-xs mt-2 font-sans font-normal opacity-75 leading-relaxed">{p.desc}</span>
                     </button>
                   ))}
                 </div>
@@ -243,11 +247,11 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
             {/* STEP 2: Core modules selection */}
             <div id="step-modules-selection" className="p-6 bg-[#121214] border border-zinc-900 rounded-lg relative space-y-6">
               <span className={`absolute -top-3.5 ${isRtl ? 'right-6' : 'left-6'} px-3 py-1 bg-[#121214] border border-zinc-900 text-[10px] font-mono font-medium text-gold-300 tracking-wider`}>
-                {language === 'ar' ? 'الخطوة الثانية · المكونات والنظم النشطة' : 'ÉTAPE 02 · MODULES SYSTÈMES ACTIFS'}
+                {language === 'ar' ? 'الخطوة الثانية · المكونات والنظم النشطة' : language === 'en' ? 'STEP 02 · ACTIVE MODULES' : 'ÉTAPE 02 · MODULES SYSTÈMES ACTIFS'}
               </span>
               <div className="pt-2">
                 <span className="block text-xs font-sans font-medium text-zinc-400 mb-4">
-                  {language === 'ar' ? 'اختر النظم والكتل البرمجية المطلوبة لبناء الصرح الرقمي للمؤسسة :' : 'Sélectionnez les blocks d’ingénierie requis :'}
+                  {language === 'ar' ? 'اختر المكوّنات التي يحتاجها مشروعك :' : language === 'en' ? 'Select the components your project needs:' : 'Sélectionnez les composants nécessaires :'}
                 </span>
                 
                 <div className="space-y-3">
@@ -260,7 +264,7 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                         onClick={() => toggleModule(item.id)}
                         className={`p-4 rounded border transition-all cursor-pointer flex gap-4 justify-between items-center ${
                           isChecked
-                            ? 'bg-gold-500/5 border-gold-300/40 text-glow shadow-[0_2px_12px_rgba(213,192,118,0.02)] text-zinc-100'
+                            ? 'bg-gold-500/5 border-gold-300/40 text-glow-gold shadow-[0_2px_12px_rgba(213,192,118,0.02)] text-zinc-100'
                             : 'bg-zinc-950/40 border-zinc-900/60 text-zinc-500 hover:border-zinc-800'
                         }`}
                       >
@@ -274,7 +278,7 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                             <h4 className={`text-xs font-semibold tracking-wider ${isChecked ? 'text-zinc-100 font-bold' : 'text-zinc-400'}`}>
                               {item.name}
                             </h4>
-                            <p className="text-[10px] font-sans mt-1 text-zinc-400 leading-relaxed max-w-md">
+                            <p className="text-xs font-sans mt-1 text-zinc-400 leading-relaxed max-w-md">
                               {item.description}
                             </p>
                           </div>
@@ -284,7 +288,7 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                             +{item.basePrice.toLocaleString('fr-FR')} MAD
                           </span>
                           <span className="block text-[8px] font-mono text-zinc-600 uppercase">
-                            {language === 'ar' ? 'تكلفة أساسية ومستقلة' : 'Tarif de base'}
+                            {language === 'ar' ? 'تكلفة أساسية' : language === 'en' ? 'Base price' : 'Tarif de base'}
                           </span>
                         </div>
                       </div>
@@ -297,11 +301,11 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
             {/* STEP 3: Support SLA Tier */}
             <div id="step-sla-selection" className="p-6 bg-[#121214] border border-zinc-900 rounded-lg relative space-y-6">
               <span className={`absolute -top-3.5 ${isRtl ? 'right-6' : 'left-6'} px-3 py-1 bg-[#121214] border border-zinc-900 text-[10px] font-mono font-medium text-gold-300 tracking-wider`}>
-                {language === 'ar' ? 'الخطوة الثالثة · فئة عهد وضمان الدعم الفني' : 'ÉTAPE 03 · SLA DE MAINTENANCE DU SYSTÈME'}
+                {language === 'ar' ? 'الخطوة الثالثة · الدعم والصيانة' : language === 'en' ? 'STEP 03 · SUPPORT & MAINTENANCE' : 'ÉTAPE 03 · SUPPORT & MAINTENANCE'}
               </span>
               <div className="pt-2 space-y-4">
                 <span className="block text-xs font-sans font-medium text-zinc-400">
-                  {language === 'ar' ? 'ما هو مستوى التواجد والدعم المطلوب لحماية الأنترنت وقواعد البيانات لعلامتكم؟' : 'Quel niveau d’assistance technique souhaitez-vous déployer ?'}
+                  {language === 'ar' ? 'ما مستوى الدعم الذي تحتاجه؟' : language === 'en' ? 'What level of support do you need?' : 'Quel niveau de support souhaitez-vous ?'}
                 </span>
                 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -323,15 +327,15 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                       
                       <div className="pt-3 border-t border-zinc-900/80 w-full mt-3">
                         <div className="flex justify-between items-center text-[9px]">
-                          <span className="text-zinc-500 uppercase font-mono">{language === 'ar' ? 'الاستجابة لخلل عطل :' : 'Garantie :'}</span>
+                          <span className="text-zinc-500 uppercase font-mono">{language === 'ar' ? 'زمن الاستجابة :' : language === 'en' ? 'Response time:' : 'Délai de réponse :'}</span>
                           <span className="font-semibold font-sans text-zinc-300">{item.responseTime}</span>
                         </div>
                         <div className="flex justify-between items-center mt-1 text-[9px]">
-                          <span className="text-zinc-500 uppercase font-mono">{language === 'ar' ? 'التكلفة بالدرهم :' : 'Coût :'}</span>
+                          <span className="text-zinc-500 uppercase font-mono">{language === 'ar' ? 'التكلفة :' : language === 'en' ? 'Cost:' : 'Coût :'}</span>
                           <span className="font-mono font-bold text-gold-300">
-                            {item.price === 0 
-                              ? (language === 'ar' ? 'مجاني بالكامل' : 'Gratuit') 
-                              : `+${item.price.toLocaleString('fr-FR')} MAD / ${language === 'ar' ? 'سنة مالية' : 'an'}`}
+                            {item.price === 0
+                              ? (language === 'ar' ? 'مجاني' : language === 'en' ? 'Free' : 'Gratuit')
+                              : `+${item.price.toLocaleString('fr-FR')} MAD / ${language === 'ar' ? 'سنة' : language === 'en' ? 'yr' : 'an'}`}
                           </span>
                         </div>
                       </div>
@@ -354,7 +358,7 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
               <div className="relative space-y-8 text-start">
                 <div>
                   <h3 className="font-serif text-lg text-zinc-100 font-semibold italic">
-                    {language === 'ar' ? 'ميزان تقدير عيار المشروع التقريبية' : 'L\'Ordre d\'Estimation Préliminaire'}
+                    {language === 'ar' ? 'تقديرك المبدئي' : language === 'en' ? 'Your preliminary estimate' : 'Votre estimation préliminaire'}
                   </h3>
                   <p className="text-[10px] font-mono mt-1 text-zinc-500 tracking-wider">NAVORA SPECIFICATIONS SHEET</p>
                 </div>
@@ -362,21 +366,21 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                 {/* Scope specifics list */}
                 <div id="scope-specifics-grid" className="space-y-4 border-b border-zinc-900 pb-6 text-xs text-zinc-300">
                   <div className="flex justify-between">
-                    <span className="text-zinc-500 font-sans">{language === 'ar' ? 'الهيكل المؤسسي الرابط :' : 'Cadre institutionnel :'}</span>
+                    <span className="text-zinc-500 font-sans">{language === 'ar' ? 'حجم المشروع :' : language === 'en' ? 'Project size:' : 'Taille du projet :'}</span>
                     <span className="font-mono text-glow-gold text-zinc-200 uppercase tracking-wider">
                       {SCALE_PRESETS.find(s => s.id === scale)?.label}
                     </span>
                   </div>
                   
                   <div className="flex justify-between">
-                    <span className="text-zinc-500 font-sans">{language === 'ar' ? 'عدد النظم والمكونات النشطة :' : 'Modules activés :'}</span>
+                    <span className="text-zinc-500 font-sans">{language === 'ar' ? 'المكوّنات المفعّلة :' : language === 'en' ? 'Active components:' : 'Composants activés :'}</span>
                     <span className="font-mono text-zinc-200 text-glow-gold">
                       {selectedModules.length} / {CORE_MODULES.length}
                     </span>
                   </div>
 
                   <div className="flex justify-between">
-                    <span className="text-zinc-500 font-sans">{language === 'ar' ? 'صيغة عهد وضمان الفني SLA :' : 'SLA de maintenance :'}</span>
+                    <span className="text-zinc-500 font-sans">{language === 'ar' ? 'مستوى الدعم :' : language === 'en' ? 'Support level:' : 'Niveau de support :'}</span>
                     <span className="font-mono text-zinc-200 text-glow-gold">
                       {SUPPORT_SLAS.find(s => s.id === selectedSLA)?.name}
                     </span>
@@ -385,10 +389,10 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                   <div className="flex justify-between items-center text-zinc-100 bg-zinc-950/60 p-2.5 rounded border border-zinc-900">
                     <div className="flex items-center gap-1.5 text-zinc-400">
                       <Cpu className="w-3.5 h-3.5 text-gold-300" />
-                      <span className="text-[10px] font-sans">{language === 'ar' ? 'مدة التشييد وتفريغ الكود :' : 'Durée Estimée de Retrait :'}</span>
+                      <span className="text-[10px] font-sans">{language === 'ar' ? 'المدة التقديرية :' : language === 'en' ? 'Estimated timeline:' : 'Durée estimée :'}</span>
                     </div>
                     <span className="font-mono text-xs font-bold text-gold-300">
-                      ~{devWeeks} {language === 'ar' ? 'أسابيع عمل فعال' : 'Semaines'}
+                      ~{devWeeks} {language === 'ar' ? 'أسابيع' : language === 'en' ? 'weeks' : 'semaines'}
                     </span>
                   </div>
                 </div>
@@ -396,24 +400,24 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                 {/* Big Budget Summary */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-baseline text-xs">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{language === 'ar' ? 'ثمن النظم الأساسية :' : 'Coût Core Systèmes :'}</span>
+                    <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{language === 'ar' ? 'تكلفة الأنظمة الأساسية :' : language === 'en' ? 'Core build cost:' : 'Coût de la construction :'}</span>
                     <span className="font-mono text-zinc-400">{baseTotal.toLocaleString('fr-FR')} MAD</span>
                   </div>
                   <div className="flex justify-between items-baseline text-xs">
-                    <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{language === 'ar' ? 'الدعم والمتابعة الفنية / سنة :' : 'Support Maintenance / an :'}</span>
+                    <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{language === 'ar' ? 'الدعم السنوي :' : language === 'en' ? 'Annual support:' : 'Support annuel :'}</span>
                     <span className="font-mono text-zinc-400">
                       {SUPPORT_SLAS.find(s => s.id === selectedSLA)?.price.toLocaleString('fr-FR')} MAD
                     </span>
                   </div>
 
                   <div className="pt-5 border-t border-zinc-900 w-full mt-3">
-                    <span className="block text-[9px] font-mono text-zinc-500 uppercase tracking-widest text-center">{language === 'ar' ? 'إجمالي الميزانية التقديرية المقدرة (H.T.)' : 'BUDGET GLOBAL ESTIMÉ (H.T.)'}</span>
+                    <span className="block text-[9px] font-mono text-zinc-500 uppercase tracking-widest text-center">{language === 'ar' ? 'إجمالي الميزانية التقديرية (بدون ضريبة)' : language === 'en' ? 'ESTIMATED TOTAL (EXCL. TAX)' : 'BUDGET TOTAL ESTIMÉ (H.T.)'}</span>
                     <div className="flex flex-col items-center justify-center py-4 bg-zinc-950/50 rounded border border-gold-400/10 mt-2.5">
                       <h2 className="text-3xl font-mono text-gold-300 font-semibold tracking-tight text-glow-gold">
                         {finalTotal.toLocaleString('fr-FR')} <span className="text-lg font-sans">MAD</span>
                       </h2>
                       <p className="text-[8px] font-mono text-zinc-600 mt-1 uppercase tracking-widest">
-                        {language === 'ar' ? 'تمت الحسبة في زمن حقيقي · الدار البيضاء' : 'Calculé en temps réel · Casablanca'}
+                        {language === 'ar' ? 'تمت الحسبة في زمن حقيقي · الدار البيضاء' : language === 'en' ? 'Calculated in real time · Casablanca' : 'Calculé en temps réel · Casablanca'}
                       </p>
                     </div>
                   </div>
@@ -425,16 +429,18 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                   onClick={handleExport}
                   className="w-full py-4 bg-gradient-to-r from-gold-500/80 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-zinc-950 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all duration-300 cursor-pointer shadow-lg hover:shadow-gold-500/10 flex items-center justify-center gap-2"
                 >
-                  {language === 'ar' ? 'تصدير هذا الجدول وتثبيت موعد الجلسة' : 'Transférer le Devis à l\'Entretien'}
+                  {language === 'ar' ? 'أرسل التقدير واحجز موعداً' : language === 'en' ? 'Send estimate & book a call' : 'Envoyer le devis et prendre rendez-vous'}
                   {isRtl ? <ArrowLeft className="w-4 h-4" /> : <ArrowRight className="w-4 h-4" />}
                 </button>
 
-                <div className="space-y-2 text-[9px] font-sans text-zinc-500 leading-normal">
+                <div className="space-y-2 text-[10px] font-sans text-zinc-500 leading-normal">
                   <div className="flex gap-2 items-start">
                     <CheckCircle className="w-3.5 h-3.5 text-gold-400/80 flex-shrink-0" />
                     <span>
-                      {language === 'ar' 
-                        ? 'هذه الحسبة مبدئية ولا تلزمكم بأي سداد فوري. تهدف لوضع أساس وهيكل فني لبدء المباحثة بوضوح.' 
+                      {language === 'ar'
+                        ? 'هذه الحسبة مبدئية ولا تلزمكم بأي سداد فوري. تهدف لوضع أساس وهيكل فني لبدء المباحثة بوضوح.'
+                        : language === 'en'
+                        ? 'This estimate involves no payment. It\'s a technical starting point for our first call.'
                         : 'L\'estimation n\'engage aucun paiement. Elle sert de plan technique pour la réunion préparatoire.'}
                     </span>
                   </div>
@@ -443,7 +449,9 @@ export default function AtlasEstimator({ onExportToContact, setActiveTab }: Atla
                     <span>
                       {language === 'ar'
                         ? 'تضمن الخدمة دعماً هندسياً فعالاً لمدة ١٢ شهراً ونقلاً كاملاً يدوياً للأصول والكود دون عمولات مستمرة.'
-                        : 'Inclus : Garantie d\'ingénierie active de 12 mois et livraison des codes sources souverains sans redevance.'}
+                        : language === 'en'
+                        ? 'Includes a 12-month engineering warranty and full handover of the source code, with no recurring fees.'
+                        : 'Inclus : Garantie d\'ingénierie active de 12 mois et livraison du code source complet sans redevance.'}
                     </span>
                   </div>
                 </div>
