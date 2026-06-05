@@ -1,6 +1,8 @@
+import { useState, useEffect } from 'react';
 import { ActiveTab } from '../types';
 import { ArrowUpRight, ArrowLeft, ArrowRight, ShieldCheck, HeartCrack, Activity, Layers, Sparkles } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { ASSETS } from '../assets';
 
 interface AgencyHeroProps {
   setActiveTab: (tab: ActiveTab) => void;
@@ -8,6 +10,15 @@ interface AgencyHeroProps {
 
 export default function AgencyHero({ setActiveTab }: AgencyHeroProps) {
   const { language, t, isRtl } = useLanguage();
+  const [showVideo, setShowVideo] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    // Ambient loop is a desktop-only enhancement; reduced-motion + mobile keep the static poster.
+    if (!reduceMotion && !isMobile) setShowVideo(true);
+  }, []);
 
   const handleTabChange = (tabId: ActiveTab) => {
     setActiveTab(tabId);
@@ -16,7 +27,36 @@ export default function AgencyHero({ setActiveTab }: AgencyHeroProps) {
 
   return (
     <section id="agency-hero-section" className="relative min-h-screen pt-32 pb-20 bg-[#09090b] flex flex-col justify-center overflow-hidden">
-      
+
+      {/* Atmospheric media layer — static image base + optional ambient video, behind ornaments & content */}
+      <div id="hero-media-layer" className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+        <img
+          src={ASSETS.heroBg}
+          alt=""
+          aria-hidden="true"
+          className={`absolute inset-0 w-full h-full object-cover opacity-50 ${isRtl ? 'scale-x-[-1]' : ''}`}
+        />
+        {showVideo && (
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={ASSETS.heroBg}
+            aria-hidden="true"
+            className={`absolute inset-0 w-full h-full object-cover opacity-[0.12] ${isRtl ? 'scale-x-[-1]' : ''}`}
+          >
+            <source src={ASSETS.heroLoopWebm} type="video/webm" />
+            <source src={ASSETS.heroLoopMp4} type="video/mp4" />
+          </video>
+        )}
+        {/* Readability scrim — keep the text (start) side dark regardless of language */}
+        <div className={`absolute inset-0 ${isRtl ? 'bg-gradient-to-l' : 'bg-gradient-to-r'} from-[#09090b] via-[#09090b]/80 to-[#09090b]/25`}></div>
+        {/* Blend into the next section */}
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#09090b] to-transparent"></div>
+      </div>
+
       {/* Background Decorative Grid Line Ornaments & Light Rays */}
       <div id="hero-ornament-grid" className="absolute inset-0 z-0 bg-noise opacity-30 select-none pointer-events-none">
         {/* Glowing circular rays reflecting prestige */}

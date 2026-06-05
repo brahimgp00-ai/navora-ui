@@ -5,19 +5,39 @@ import Navbar from './components/Navbar';
 import AgencyHero from './components/AgencyHero';
 import AtelierShowcase from './components/AtelierShowcase';
 import Methodology from './components/Methodology';
-import AtlasEstimator from './components/AtlasEstimator';
+import PricingOffers from './components/PricingOffers';
 import ServicesView from './components/ServicesView';
+import ServiceDetailView from './components/ServiceDetailView';
+import IndustryView from './components/IndustryView';
+import ResultsView from './components/ResultsView';
+import StudioView from './components/StudioView';
+import FaqView from './components/FaqView';
+import WhyNavora from './components/WhyNavora';
 import LEntretien from './components/LEntretien';
-import { ArrowLeft, ArrowRight, Eye, Terminal, Activity } from 'lucide-react';
+import { ArrowRight, Activity } from 'lucide-react';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('agency');
-  const [estimateNotes, setEstimateNotes] = useState('');
+  const [prefillNotes, setPrefillNotes] = useState('');
+  const [detailId, setDetailId] = useState<string | null>(null);
   const { language, t, isRtl } = useLanguage();
 
-  const handleExportEstimate = (text: string) => {
-    setActiveTab('contact');
-    setEstimateNotes(text);
+  const handleSelectOffer = (text: string) => {
+    // PricingOffers owns the tab switch + scroll; here we just stash the prefill text.
+    setPrefillNotes(text);
+  };
+
+  // Lightweight param-routing for detail pages (no router lib): a tab + a detailId.
+  const openService = (id: string) => {
+    setDetailId(id);
+    setActiveTab('service');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openIndustry = (id: string) => {
+    setDetailId(id);
+    setActiveTab('industry');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const currentYear = new Date().getFullYear();
@@ -92,7 +112,7 @@ export default function App() {
                     <div
                       key={service.id}
                       id={`teaser-srv-${service.id}`}
-                      onClick={() => { setActiveTab('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+                      onClick={() => openService(service.id)}
                       className="p-6 bg-[#121214]/60 border border-zinc-900 rounded hover:border-gold-300/20 cursor-pointer h-full flex flex-col justify-between group transition-all"
                     >
                       <div className="space-y-4">
@@ -107,42 +127,32 @@ export default function App() {
               </div>
             </section>
 
-            {/* Confident business callout banner */}
-            <section id="trust-banner" className="py-24 bg-gradient-to-b from-[#121214] to-[#0A0A0C] border-t border-b border-zinc-900/60 text-center relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gold-400/5 blur-3xl rounded-full"></div>
-              <div className="max-w-3xl mx-auto px-6 space-y-8" dir={isRtl ? 'rtl' : 'ltr'}>
-                <span className="font-mono text-[10px] text-zinc-500 tracking-[0.3em] uppercase block">{t('trust.badge')}</span>
-                <h3 className="font-serif text-3xl sm:text-4xl italic text-zinc-100 max-w-2xl mx-auto leading-snug">
-                  {t('trust.headline')}
-                </h3>
-                <p className="font-sans text-sm text-zinc-400 max-w-lg mx-auto leading-relaxed">
-                  {t('trust.desc')}
-                </p>
-
-                <div className="flex flex-wrap justify-center gap-6 pt-4">
-                  <button
-                    id="trust-contact-btn"
-                    onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-zinc-950 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
-                  >
-                    {t('trust.btn_contact')}
-                  </button>
-                  <button
-                    id="trust-estimator-btn"
-                    onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                    className="w-full sm:w-auto px-6 py-3.5 bg-zinc-950/80 hover:bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-zinc-300 hover:text-gold-300 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all cursor-pointer"
-                  >
-                    {t('trust.btn_estimator')}
-                  </button>
-                </div>
-              </div>
-            </section>
+            {/* Why Navora — consolidated differentiators + sectors */}
+            <WhyNavora setActiveTab={setActiveTab} openIndustry={openIndustry} />
           </div>
         )}
 
         {activeTab === 'services' && (
           <div className="animate-in fade-in duration-500">
-            <ServicesView setActiveTab={setActiveTab} />
+            <ServicesView setActiveTab={setActiveTab} openService={openService} />
+          </div>
+        )}
+
+        {activeTab === 'service' && (
+          <div className="animate-in fade-in duration-500">
+            <ServiceDetailView serviceId={detailId} setActiveTab={setActiveTab} openService={openService} openIndustry={openIndustry} />
+          </div>
+        )}
+
+        {activeTab === 'industry' && (
+          <div className="animate-in fade-in duration-500">
+            <IndustryView industryId={detailId} setActiveTab={setActiveTab} openService={openService} />
+          </div>
+        )}
+
+        {activeTab === 'results' && (
+          <div className="animate-in fade-in duration-500">
+            <ResultsView setActiveTab={setActiveTab} />
           </div>
         )}
 
@@ -154,13 +164,25 @@ export default function App() {
 
         {activeTab === 'estimator' && (
           <div className="animate-in fade-in duration-500">
-            <AtlasEstimator onExportToContact={handleExportEstimate} setActiveTab={setActiveTab} />
+            <PricingOffers onSelectOffer={handleSelectOffer} setActiveTab={setActiveTab} />
+          </div>
+        )}
+
+        {activeTab === 'studio' && (
+          <div className="animate-in fade-in duration-500">
+            <StudioView setActiveTab={setActiveTab} />
+          </div>
+        )}
+
+        {activeTab === 'faq' && (
+          <div className="animate-in fade-in duration-500">
+            <FaqView setActiveTab={setActiveTab} />
           </div>
         )}
 
         {activeTab === 'contact' && (
           <div className="animate-in fade-in duration-500">
-            <LEntretien initialSpecText={estimateNotes} />
+            <LEntretien initialSpecText={prefillNotes} />
           </div>
         )}
       </main>
@@ -171,7 +193,7 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-zinc-900 text-start" dir={isRtl ? 'rtl' : 'ltr'}>
             
             {/* Column 1: Brand & localization */}
-            <div className="md:col-span-4 space-y-6">
+            <div className="md:col-span-3 space-y-6">
               <div className="flex items-center gap-3">
                 <div className="flex items-center justify-center w-10 h-10 rounded bg-gradient-to-tr from-gold-900 via-zinc-950 to-amber-950 border border-gold-300/30 shadow-md">
                   <span className="font-serif font-bold text-lg text-gold-300 tracking-widest text-glow-gold">N</span>
@@ -199,16 +221,28 @@ export default function App() {
               <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('foot.nav_title')}</h5>
               <div className="flex flex-col gap-2.5 text-xs font-sans text-zinc-300 items-start">
                 <button id="foot-nav-agency" onClick={() => { setActiveTab('agency'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.nav.agency')}</button>
+                <button id="foot-nav-studio" onClick={() => { setActiveTab('studio'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('nav.studio')}</button>
                 <button id="foot-nav-services" onClick={() => { setActiveTab('services'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.nav.services')}</button>
                 <button id="foot-nav-atelier" onClick={() => { setActiveTab('atelier'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.nav.atelier')}</button>
+                <button id="foot-nav-results" onClick={() => { setActiveTab('results'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('results.badge')}</button>
               </div>
             </div>
 
-            {/* Column 3: Configurator links */}
-            <div className="md:col-span-3 space-y-4">
+            {/* Column 3: Industry landing pages */}
+            <div className="md:col-span-2 space-y-4">
+              <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('ind.foot_title')}</h5>
+              <div className="flex flex-col gap-2.5 text-xs font-sans text-zinc-300 items-start">
+                <button id="foot-ind-hospitality" onClick={() => openIndustry('hospitality')} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('ind.hospitality.name')}</button>
+                <button id="foot-ind-realestate" onClick={() => openIndustry('realestate')} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('ind.realestate.name')}</button>
+              </div>
+            </div>
+
+            {/* Column 4: Get started links */}
+            <div className="md:col-span-2 space-y-4">
               <h5 className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{t('foot.opt_title')}</h5>
               <div className="flex flex-col gap-2.5 text-xs font-sans text-zinc-300 items-start">
                 <button id="foot-nav-estimator" onClick={() => { setActiveTab('estimator'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('foot.opt_estimator')}</button>
+                <button id="foot-nav-faq" onClick={() => { setActiveTab('faq'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-gold-300 text-start transition-all cursor-pointer py-1">{t('nav.faq')}</button>
                 <button id="foot-nav-contact" onClick={() => { setActiveTab('contact'); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="hover:text-[#9C5B3C] text-start transition-all cursor-pointer py-1">{t('foot.opt_contact')}</button>
                 <span className="text-[10px] text-zinc-500 font-mono">{t('foot.concept')}</span>
               </div>

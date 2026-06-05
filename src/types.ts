@@ -1,4 +1,4 @@
-export type ActiveTab = 'agency' | 'services' | 'atelier' | 'estimator' | 'contact';
+export type ActiveTab = 'agency' | 'services' | 'atelier' | 'estimator' | 'contact' | 'studio' | 'faq' | 'service' | 'industry' | 'results';
 
 export interface Project {
   id: string;
@@ -21,18 +21,4 @@ export interface ServiceItem {
   description: string;
   modules: string[];
   badge: string;
-}
-
-export interface EstimatorFeature {
-  id: string;
-  name: string;
-  description: string;
-  basePrice: number;
-}
-
-export interface EstimatorAddon {
-  id: string;
-  name: string;
-  description: string;
-  flatPrice: number;
 }

@@ -13,10 +13,11 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
   const { language, setLanguage, t, isRtl } = useLanguage();
 
   const navItems: { id: ActiveTab; labelKey: string }[] = [
-    { id: 'agency', labelKey: 'nav.agency' },
+    { id: 'studio', labelKey: 'nav.studio' },
     { id: 'services', labelKey: 'nav.services' },
     { id: 'atelier', labelKey: 'nav.atelier' },
-    { id: 'estimator', labelKey: 'nav.estimator' }
+    { id: 'estimator', labelKey: 'nav.estimator' },
+    { id: 'faq', labelKey: 'nav.faq' }
   ];
 
   const handleTabChange = (tabId: ActiveTab) => {
@@ -26,7 +27,7 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
   };
 
   return (
-    <header id="main-header" className="fixed top-0 left-0 w-full z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-zinc-900/40">
+    <header id="main-header" className="fixed inset-x-0 top-0 w-full z-50 bg-[#09090b]/80 backdrop-blur-md border-b border-zinc-900/40">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         
         {/* Brand Logo */}
@@ -106,7 +107,7 @@ export default function Navbar({ activeTab, setActiveTab }: NavbarProps) {
 
       {/* Mobile Menu Panel */}
       {mobileMenuOpen && (
-        <div id="mobile-nav-panel" className="lg:hidden absolute top-20 left-0 w-full bg-[#09090b] border-b border-zinc-900 px-6 py-6 flex flex-col gap-5 animate-in slide-in-from-top-4 duration-300" dir={isRtl ? 'rtl' : 'ltr'}>
+        <div id="mobile-nav-panel" className="lg:hidden absolute top-20 inset-x-0 w-full bg-[#09090b] border-b border-zinc-900 px-6 py-6 flex flex-col gap-5 animate-in slide-in-from-top-4 duration-300" dir={isRtl ? 'rtl' : 'ltr'}>
           {/* Mobile Language Switcher */}
           <div className="flex items-center justify-between border-b border-zinc-900/60 pb-3">
             <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">LANGUE / الـلـغـة</span>

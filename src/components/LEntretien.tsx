@@ -90,14 +90,14 @@ export default function LEntretien({ initialSpecText }: LEntretienProps) {
                 <CheckCircle2 className="w-4 h-4 text-gold-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-zinc-200">
-                    {language === 'ar' ? 'بند السرية المطلقة الفوري (NDA)' : language === 'en' ? 'Non-Disclosure Guarantee (NDA)' : 'Clause de Confidentialité Immédiate (NDA)'}
+                    {language === 'ar' ? 'سرية تامة (NDA عند الطلب)' : language === 'en' ? 'Confidentiality (NDA on request)' : 'Confidentialité (NDA sur demande)'}
                   </h4>
                   <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                    {language === 'ar' 
-                      ? 'كل مواصفات، تفاصيل ميزانية، أو أفكار معمارية يتم مناقشتها وتأمينها وحفظها تحت سر رعاية الأعمال والخصوصية الحتمية.' 
-                      : language === 'en' 
-                      ? 'All specs, concept discussions, and system requirements are instantly guarded under strict, legally-binding NDAs.' 
-                      : 'Toute spécification, idée d\'architecture et budget partagé est sécurisé sous le secret d\'affaires le plus strict.'}
+                    {language === 'ar'
+                      ? 'كل ما تشاركه عن مشروعك — الأهداف، الميزانية، التفاصيل — يبقى بيننا. ونوقّع اتفاقية عدم إفصاح عند الطلب.'
+                      : language === 'en'
+                      ? 'Everything you share about your project — goals, budget, details — stays between us. We\'ll sign an NDA on request.'
+                      : 'Tout ce que vous partagez — objectifs, budget, détails — reste entre nous. NDA signé sur demande.'}
                   </p>
                 </div>
               </div>
@@ -106,14 +106,14 @@ export default function LEntretien({ initialSpecText }: LEntretienProps) {
                 <CheckCircle2 className="w-4 h-4 text-gold-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-zinc-200">
-                    {language === 'ar' ? 'تدقيق فني مبدئي مهدى لشركتكم' : language === 'en' ? 'Complimentary Business Systems Audit' : 'Étude Préliminaire Gratuite'}
+                    {language === 'ar' ? 'تدقيق أوّلي مجاني' : language === 'en' ? 'A free first audit' : 'Un premier audit gratuit'}
                   </h4>
                   <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                    {language === 'ar' 
-                      ? 'قبل جلستنا الأولى، يقوم مهندسو الأنظمة لدينا بفحص شامل وتحليل لأداء وجماليات بصمتكم الرقمية الحالية لتحديد نقاط القوة.' 
-                      : language === 'en' 
-                      ? 'Prior to our private meeting, our system engineers carry out a diagnostic pass over your active digital footprint.' 
-                      : 'Avant notre premier entretien, nos analystes effectuent un audit de performance global de vos points de touche actuels.'}
+                    {language === 'ar'
+                      ? 'قبل مكالمتنا الأولى، نلقي نظرة سريعة على موقعك الحالي وأدائه لنأتي بملاحظات ملموسة.'
+                      : language === 'en'
+                      ? 'Before our first call, we take a quick look at your current site and its performance, so we arrive with concrete notes.'
+                      : 'Avant notre premier appel, nous examinons rapidement votre site actuel et ses performances, pour arriver avec des remarques concrètes.'}
                   </p>
                 </div>
               </div>
@@ -122,14 +122,14 @@ export default function LEntretien({ initialSpecText }: LEntretienProps) {
                 <CheckCircle2 className="w-4 h-4 text-gold-400 flex-shrink-0 mt-0.5" />
                 <div>
                   <h4 className="font-semibold text-zinc-200">
-                    {language === 'ar' ? 'جلسة عمل مباشرة مع الشركاء التقنيين' : language === 'en' ? 'Direct Dialogue With Lead Partners' : 'Consultation avec nos Directeurs Associés'}
+                    {language === 'ar' ? 'تتحدّث مع من يبني، لا مع مبيعات' : language === 'en' ? 'You talk to the builders, not sales' : 'Vous parlez à ceux qui construisent'}
                   </h4>
                   <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                    {language === 'ar' 
-                      ? 'نحن نوظف مبيعات عشوائية صفراً. يتم تخطيط وتسيير اللقاء مباشرة مع قادة البرمجة وكبار المصممين الفنيين لدينا.' 
-                      : language === 'en' 
-                      ? 'No sales representatives involved. Your session is guided explicitly by our lead software architects and partners.' 
-                      : 'Pas de forces commerciales chez nous. Votre réunion est animée directement par nos Lead Architectes et Designer-clés.'}
+                    {language === 'ar'
+                      ? 'لا مندوبي مبيعات. مكالمتك تكون مباشرة مع المصمّم والمطوّر المسؤولَين عن مشروعك.'
+                      : language === 'en'
+                      ? 'No sales reps. Your call is directly with the designer and developer who\'ll handle your project.'
+                      : 'Pas de commerciaux. Votre échange se fait directement avec le designer et le développeur en charge de votre projet.'}
                   </p>
                 </div>
               </div>
@@ -271,7 +271,7 @@ export default function LEntretien({ initialSpecText }: LEntretienProps) {
                       </label>
                       {initialSpecText && (
                         <span className="text-[8px] font-mono text-gold-300 uppercase px-1.5 py-0.5 border border-gold-300/20 rounded bg-gold-300/5 animate-pulse">
-                          {language === 'ar' ? 'تم استيراد التقدير' : language === 'en' ? 'ESTIMATE IMPORTED' : 'DEVIS IMPORTÉ'}
+                          {language === 'ar' ? 'تم اختيار العرض' : language === 'en' ? 'OFFER SELECTED' : 'OFFRE SÉLECTIONNÉE'}
                         </span>
                       )}
                     </div>

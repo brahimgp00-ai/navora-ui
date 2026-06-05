@@ -1,12 +1,24 @@
 import { useLanguage } from '../context/LanguageContext';
 import { ActiveTab } from '../types';
-import { Sparkles, Terminal, Shield, ArrowUpRight, Zap, PlaySquare, Settings, Activity } from 'lucide-react';
+import { Check, ArrowUpRight, Activity } from 'lucide-react';
 
 interface ServicesViewProps {
   setActiveTab: (tab: ActiveTab) => void;
+  openService: (id: string) => void;
 }
 
-export default function ServicesView({ setActiveTab }: ServicesViewProps) {
+interface Service {
+  id: string;
+  num: string;
+  category: string;
+  title: string;
+  tagline: string;
+  description: string;
+  modules: string[];
+  badge: string;
+}
+
+export default function ServicesView({ setActiveTab, openService }: ServicesViewProps) {
   const { language, t, isRtl } = useLanguage();
 
   const handleConsult = () => {
@@ -14,71 +26,54 @@ export default function ServicesView({ setActiveTab }: ServicesViewProps) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const activeServices = [
+  const viewLabel = language === 'ar' ? 'عرض الخدمة' : language === 'en' ? 'View service' : 'Voir le service';
+
+  const maintenanceNote =
+    language === 'ar' ? 'صيانة ودعم متاحان' : language === 'en' ? 'MAINTENANCE AVAILABLE' : 'MAINTENANCE INCLUSE';
+
+  const services: Service[] = [
     {
-      id: 'bespoke-web',
-      category: t('srv.bespoke.category'),
-      title: t('srv.bespoke.title'),
-      tagline: t('srv.bespoke.tagline'),
-      description: t('srv.bespoke.desc'),
-      modules: [
-        t('srv.bespoke.mod1'),
-        t('srv.bespoke.mod2'),
-        t('srv.bespoke.mod3'),
-        t('srv.bespoke.mod4')
-      ],
+      id: 'bespoke-web', num: '01',
+      category: t('srv.bespoke.category'), title: t('srv.bespoke.title'), tagline: t('srv.bespoke.tagline'), description: t('srv.bespoke.desc'),
+      modules: [t('srv.bespoke.mod1'), t('srv.bespoke.mod2'), t('srv.bespoke.mod3'), t('srv.bespoke.mod4')],
       badge: t('services.badge_exclusive')
     },
     {
-      id: 'haute-identity',
-      category: t('srv.identity.category'),
-      title: t('srv.identity.title'),
-      tagline: t('srv.identity.tagline'),
-      description: t('srv.identity.desc'),
-      modules: [
-        t('srv.identity.mod1'),
-        t('srv.identity.mod2'),
-        t('srv.identity.mod3'),
-        t('srv.identity.mod4')
-      ],
+      id: 'haute-identity', num: '02',
+      category: t('srv.identity.category'), title: t('srv.identity.title'), tagline: t('srv.identity.tagline'), description: t('srv.identity.desc'),
+      modules: [t('srv.identity.mod1'), t('srv.identity.mod2'), t('srv.identity.mod3'), t('srv.identity.mod4')],
       badge: t('services.badge_exclusive')
     },
     {
-      id: 'elite-commerce',
-      category: t('srv.commerce.category'),
-      title: t('srv.commerce.title'),
-      tagline: t('srv.commerce.tagline'),
-      description: t('srv.commerce.desc'),
-      modules: [
-        t('srv.commerce.mod1'),
-        t('srv.commerce.mod2'),
-        t('srv.commerce.mod3'),
-        t('srv.commerce.mod4')
-      ],
+      id: 'elite-commerce', num: '03',
+      category: t('srv.commerce.category'), title: t('srv.commerce.title'), tagline: t('srv.commerce.tagline'), description: t('srv.commerce.desc'),
+      modules: [t('srv.commerce.mod1'), t('srv.commerce.mod2'), t('srv.commerce.mod3'), t('srv.commerce.mod4')],
       badge: t('services.badge_exclusive')
     },
     {
-      id: 'secure-systems',
-      category: t('srv.secure.category'),
-      title: t('srv.secure.title'),
-      tagline: t('srv.secure.tagline'),
-      description: t('srv.secure.desc'),
-      modules: [
-        t('srv.secure.mod1'),
-        t('srv.secure.mod2'),
-        t('srv.secure.mod3'),
-        t('srv.secure.mod4')
-      ],
+      id: 'secure-systems', num: '04',
+      category: t('srv.secure.category'), title: t('srv.secure.title'), tagline: t('srv.secure.tagline'), description: t('srv.secure.desc'),
+      modules: [t('srv.secure.mod1'), t('srv.secure.mod2'), t('srv.secure.mod3'), t('srv.secure.mod4')],
       badge: t('services.badge_exclusive')
     }
   ];
 
+  const featured = services[0];
+  const rest = services.slice(1);
+
   return (
-    <section id="services-detailed-section" className="py-24 bg-[#09090b] text-zinc-100">
-      <div className="max-w-7xl mx-auto px-6">
-        
-        {/* Header Section */}
-        <div id="services-header-div" className="max-w-3xl mb-16 text-start">
+    <section id="services-detailed-section" className="relative py-24 sm:py-32 bg-[#09090b] text-zinc-100 overflow-hidden">
+
+      {/* Background */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none">
+        <div className="absolute inset-0 bg-noise opacity-[0.04]"></div>
+        <div className={`absolute top-[8%] ${isRtl ? 'left-[10%]' : 'right-[10%]'} w-[420px] h-[420px] bg-gold-400/[0.05] blur-[140px] rounded-full`}></div>
+      </div>
+
+      <div className="relative z-10 max-w-7xl mx-auto px-6">
+
+        {/* Header */}
+        <div id="services-header-div" className="max-w-3xl mb-16 text-start" dir={isRtl ? 'rtl' : 'ltr'}>
           <span className="font-mono text-[11px] text-gold-300 tracking-[0.3em] uppercase block mb-3">{t('services.badge')}</span>
           <h2 className="font-serif text-3xl sm:text-5xl text-zinc-100 italic font-medium leading-tight tracking-tight">
             {language === 'ar' ? (
@@ -100,79 +95,119 @@ export default function ServicesView({ setActiveTab }: ServicesViewProps) {
           </p>
         </div>
 
-        {/* Detailed Grid Modules List */}
-        <div id="services-scaffold-grid" className="grid grid-cols-1 md:grid-cols-2 gap-8" dir={isRtl ? 'rtl' : 'ltr'}>
-          {activeServices.map((service) => (
-            <div
-              key={service.id}
-              id={`service-card-detailed-${service.id}`}
-              className="p-8 bg-[#121214] border border-zinc-900/60 rounded-lg hover:border-gold-300/30 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden text-start"
-            >
-              {/* Subtle background flare */}
-              <div className="absolute top-0 right-0 w-24 h-24 bg-gold-400/5 blur-2xl pointer-events-none rounded-full" />
-              
-              <div className="space-y-6">
-                
-                {/* Meta details top row */}
-                <div className="flex justify-between items-center pb-4 border-b border-zinc-900">
-                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-widest">{service.category}</span>
-                  <span className="text-[9px] font-mono text-gold-400 px-2 py-0.5 border border-gold-400/20 bg-gold-400/5 rounded uppercase">
-                    {service.badge}
-                  </span>
-                </div>
+        {/* Featured lead service */}
+        <article
+          id={`service-card-detailed-${featured.id}`}
+          className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#16130c] via-[#100e0c] to-[#0b0b0d] border border-gold-400/30 shadow-[0_24px_70px_-30px_rgba(173,138,48,0.25)] p-8 sm:p-10 lg:p-12 text-start"
+          dir={isRtl ? 'rtl' : 'ltr'}
+        >
+          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-gold-400/70 to-transparent"></div>
+          <span className={`pointer-events-none select-none absolute top-8 ${isRtl ? 'left-10' : 'right-10'} font-serif text-8xl font-bold text-gold-400/[0.08] leading-none`}>
+            {featured.num}
+          </span>
 
-                <div className="space-y-3">
-                  <h3 className="font-serif text-xl sm:text-2xl text-zinc-200 italic font-semibold leading-snug group-hover:text-gold-200 transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="font-mono text-[10px] text-glow-gold text-gold-300 tracking-wider">
-                    {service.tagline}
-                  </p>
-                  <p className="font-sans text-[13px] text-zinc-400 leading-relaxed pt-2">
-                    {service.description}
-                  </p>
-                </div>
-
-                {/* Bullet Modules List */}
-                <div className="space-y-3 pt-4">
-                  <h4 className="text-[9px] font-mono text-zinc-500 uppercase tracking-wider">
-                    {language === 'ar' ? 'ما يتضمّنه :' : language === 'en' ? "WHAT'S INCLUDED:" : 'CE QUI EST INCLUS :'}
-                  </h4>
-                  <ul className="space-y-2.5">
-                    {service.modules.map((m, idx) => (
-                      <li key={idx} className="flex gap-2.5 items-start text-[13px] font-sans text-zinc-300">
-                        <span className="font-mono text-gold-400 font-bold mt-0.5">•</span>
-                        <span>{m}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-10">
+            {/* Left: identity */}
+            <div className="lg:col-span-5 space-y-5">
+              <div className="flex items-center gap-3">
+                <span className="font-mono text-[9px] text-[#9C5B3C] tracking-[0.3em] uppercase">{featured.category}</span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-gold-400/30 bg-gold-400/5 font-mono text-[8.5px] tracking-[0.22em] uppercase text-gold-300">
+                  <span className="w-1 h-1 rounded-full bg-gold-400 shadow-[0_0_6px_#d5c076]"></span>
+                  {t('services.featured_label')}
+                </span>
               </div>
+              <h3 className="font-serif text-3xl sm:text-4xl italic font-semibold text-gold-100 leading-tight">{featured.title}</h3>
+              <p className="font-mono text-[11px] text-glow-gold text-gold-300 tracking-wider">{featured.tagline}</p>
+              <p className="font-sans text-sm text-zinc-300 leading-relaxed max-w-md">{featured.description}</p>
 
-              {/* Card Action Link */}
-              <div className="pt-8 mt-8 border-t border-zinc-900/85 flex justify-between items-center">
-                <div className="flex items-center gap-1 text-[9px] font-mono text-zinc-500 uppercase">
-                  <Activity className="w-3.5 h-3.5 text-[#9C5B3C] animate-pulse" />
-                  {language === 'ar' ? 'صيانة ودعم متاحان' : language === 'en' ? 'MAINTENANCE AVAILABLE' : 'MAINTENANCE INCLUSE'}
-                </div>
-
+              <div className="pt-2 flex flex-wrap items-center gap-5">
                 <button
-                  id={`service-consult-btn-${service.id}`}
+                  id={`service-view-btn-${featured.id}`}
+                  onClick={() => openService(featured.id)}
+                  className="px-6 py-3 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-zinc-950 font-sans font-bold text-xs uppercase tracking-widest rounded transition-all duration-300 cursor-pointer flex items-center gap-2"
+                >
+                  {viewLabel}
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+                <button
+                  id={`service-consult-btn-${featured.id}`}
                   onClick={handleConsult}
                   className="inline-flex items-center gap-1.5 text-xs font-sans font-bold tracking-wider text-gold-300 hover:text-gold-100 transition-all uppercase cursor-pointer"
                 >
                   {t('services.cta')}
+                  <ArrowUpRight className="w-3.5 h-3.5 text-gold-400" />
+                </button>
+              </div>
+            </div>
+
+            {/* Right: modules */}
+            <div className="lg:col-span-7 lg:border-s lg:border-zinc-800/60 lg:ps-10">
+              <h4 className="text-[9px] font-mono text-zinc-500 uppercase tracking-[0.25em] mb-5">
+                {language === 'ar' ? 'ما يتضمّنه' : language === 'en' ? "WHAT'S INCLUDED" : 'CE QUI EST INCLUS'}
+              </h4>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                {featured.modules.map((m, idx) => (
+                  <li key={idx} className="flex gap-3 items-start text-[13px] font-sans text-zinc-200 leading-relaxed">
+                    <Check className="w-4 h-4 flex-shrink-0 mt-0.5 text-gold-300" />
+                    <span>{m}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 pt-5 border-t border-zinc-800/60 flex items-center gap-2 text-[9px] font-mono text-zinc-500 uppercase tracking-wider">
+                <Activity className="w-3.5 h-3.5 text-[#9C5B3C]" />
+                {maintenanceNote}
+              </div>
+            </div>
+          </div>
+        </article>
+
+        {/* Secondary services */}
+        <span className="block mt-16 mb-6 font-mono text-[10px] text-zinc-500 tracking-[0.3em] uppercase text-start" dir={isRtl ? 'rtl' : 'ltr'}>
+          {t('services.all_label')}
+        </span>
+        <div id="services-scaffold-grid" className="grid grid-cols-1 md:grid-cols-3 gap-6" dir={isRtl ? 'rtl' : 'ltr'}>
+          {rest.map((service) => (
+            <article
+              key={service.id}
+              id={`service-card-detailed-${service.id}`}
+              className="group relative p-7 bg-[#0e0e10] border border-zinc-900 rounded-xl hover:border-gold-300/25 transition-all duration-500 flex flex-col text-start overflow-hidden"
+            >
+              <span className={`pointer-events-none select-none absolute top-6 ${isRtl ? 'left-6' : 'right-6'} font-serif text-5xl font-bold text-[#9C5B3C]/[0.07] leading-none`}>
+                {service.num}
+              </span>
+
+              <div className="relative flex flex-col flex-grow">
+                <span className="font-mono text-[9px] text-[#9C5B3C] tracking-[0.3em] uppercase">{service.category}</span>
+                <h3 className="mt-4 font-serif text-xl italic font-semibold text-zinc-100 leading-snug group-hover:text-gold-200 transition-colors">
+                  {service.title}
+                </h3>
+                <p className="mt-2 font-mono text-[10px] text-gold-300/90 tracking-wider">{service.tagline}</p>
+                <p className="mt-3 font-sans text-[13px] text-zinc-400 leading-relaxed">{service.description}</p>
+
+                <ul className="mt-5 space-y-2.5 flex-grow">
+                  {service.modules.map((m, idx) => (
+                    <li key={idx} className="flex gap-2.5 items-start text-[12.5px] font-sans text-zinc-300 leading-relaxed">
+                      <Check className="w-3.5 h-3.5 flex-shrink-0 mt-0.5 text-gold-400/70" />
+                      <span>{m}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <button
+                  id={`service-view-btn-${service.id}`}
+                  onClick={() => openService(service.id)}
+                  className="mt-7 pt-5 border-t border-zinc-900 inline-flex items-center justify-between gap-1.5 text-xs font-sans font-bold tracking-wider text-gold-300 hover:text-gold-100 transition-all uppercase cursor-pointer"
+                >
+                  {viewLabel}
                   <ArrowUpRight className="w-4 h-4 text-gold-400" />
                 </button>
               </div>
-
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* Confidence Block Section */}
-        <div id="expert-reassurance-row" className="mt-16 p-8 rounded-lg bg-zinc-950 border border-zinc-900/60 flex flex-col lg:flex-row gap-10 items-center justify-between text-start" dir={isRtl ? 'rtl' : 'ltr'}>
+        {/* Combined-scope reassurance row */}
+        <div id="expert-reassurance-row" className="mt-16 p-8 rounded-2xl bg-zinc-950 border border-zinc-900/60 flex flex-col lg:flex-row gap-10 items-center justify-between text-start" dir={isRtl ? 'rtl' : 'ltr'}>
           <div className="space-y-2">
             <h3 className="font-serif text-xl text-zinc-100 italic font-semibold">
               {language === 'ar' ? 'مشروعك يجمع أكثر من خدمة؟' : language === 'en' ? 'Need more than one of these?' : 'Votre projet combine plusieurs services ?'}
